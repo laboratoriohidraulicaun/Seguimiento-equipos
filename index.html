@@ -110,10 +110,12 @@ function render(d) {
   app.innerHTML = `
   <section class="card">
     <p class="ot">Orden de trabajo <b>${esc(d.ot || "")}</b></p>
-   <div><dt>Nombre</dt><dd>${esc(d.tipo || "")}</dd></div>
-<div><dt>Serie</dt><dd>${esc(d.serie || "")}</dd></div>
-${d.helice_a ? `<div><dt>Hélice A</dt><dd>${esc(d.helice_a)}</dd></div>` : ""}
-${d.helice_b ? `<div><dt>Hélice B</dt><dd>${esc(d.helice_b)}</dd></div>` : ""}
+    <dl class="eq">
+      <div><dt>Nombre</dt><dd>${esc(d.tipo || "")}</dd></div>
+      <div><dt>Serie</dt><dd>${esc(d.serie || "")}</dd></div>
+      ${d.helice_a ? `<div><dt>Hélice A</dt><dd>${esc(d.helice_a)}</dd></div>` : ""}
+      ${d.helice_b ? `<div><dt>Hélice B</dt><dd>${esc(d.helice_b)}</dd></div>` : ""}
+    </dl>
   </section>
   <section class="card">
     <span class="pill">Estado actual</span>
