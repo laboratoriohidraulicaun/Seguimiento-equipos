@@ -104,12 +104,12 @@ function askCode(m) {
   document.getElementById("f").onsubmit = e => { e.preventDefault(); location.search = "?id=" + encodeURIComponent(e.target.c.value.trim()); };
 }
 
+function render(d) {
   const fe = {};
   (d.historial || []).forEach(h => fe[h.fase] = h.fecha);
   const inm = (d.historial || []).some(h => h.fase === "Inmesurable"),
-    pasos = inm ? ["Recibido", ...(fe["En calibración"] ? ["En calibración"] : []), "Inmesurable"] : FASES,
+    pasos = inm ? ["Recibido", ...(fe["En proceso de calibración"] ? ["En proceso de calibración"] : []), "Inmesurable"] : FASES,
     cur = pasos.indexOf(d.fase), last = pasos.length - 1;
-  (d.historial || []).forEach(h => fe[h.fase] = h.fecha);
   app.innerHTML = `
   <section class="card">
     <p class="ot">Orden de trabajo <b>${esc(d.ot || "")}</b></p>
